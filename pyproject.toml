@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0.3","wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "omega-pi-ref-validation"
+version = "0.1.0"
+description = "Non-canonical validation tooling for Omega-Pi REF"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0.2,<7.0","jsonschema>=4.23.0,<5.0","cryptography>=44.0.0,<50.0"]
+[tool.setuptools]
+packages = []
+py-modules = []
+[tool.ref-validation]
+revision = "C.2"
+status = "PROPOSED_NON_CANONICAL"
+canonical_reference = "v0.9.7"
+target_release = "v1.0"
+required_gate_count = 8
+required_criteria_count = 71
+execution_authorized = false
+canonical_promotion_authorized = false
+[tool.ref-validation.holds]
+AR225 = "PAUSED"
+AR230 = "IMPLEMENTATION_HOLD"
+REPLAY = "NOT_AUTHORIZED"
