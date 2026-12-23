@@ -1,0 +1,90 @@
+# ============================================================
+# OMEGA-PI / REF
+# CANONICAL MANIFEST
+# Version: 1.0-draft
+# Status: TEMPLATE_NON_CANONICAL
+# ============================================================
+
+schema_version: "1.0-draft"
+manifest_status: "TEMPLATE_NON_CANONICAL"
+
+project:
+  id: "OMEGA-PI-REF"
+  title: "Omega-Pi / REF"
+  governance_document: "governance/CANON_POLICY.md"
+
+canon:
+  version: "v0.9.7"
+  status: "SOLE_APPROVED_CANON"
+  scope: "specification_only_until_binding_verified"
+  path: "canonical/ref-v0.9.7/"
+  git:
+    reference_branch: "canonical/ref-v0.9.7"
+    commit_sha: null
+    protected_tag: null
+    tag_object_sha: null
+    tree_sha: null
+  provenance:
+    original_source_identified: false
+    original_ref_functions_located: null
+    source_inventory_record: null
+    binding_to_original_ref: "UNVERIFIED"
+    identity_invariant: "OPEN"
+    causal_invariant: "OPEN"
+
+components:
+  specifications: []
+  operators: []
+  invariants: []
+  reference_tests: []
+
+validation:
+  status: "NOT_INDEPENDENTLY_VERIFIED"
+  test_execution_authorized: false
+  evidence_records: []
+  locked_tolerances_document: null
+  reproducibility_record: null
+  independent_audit_record: null
+  known_limitations:
+    - "Operator binding to original REF code is unverified."
+    - "Identity invariant remains open."
+    - "Causal invariant remains open."
+    - "Experimental results cannot automatically become canonical."
+
+holds:
+  - id: "AR225"
+    state: "PAUSED"
+  - id: "AR230"
+    state: "IMPLEMENTATION_HOLD"
+  - id: "REPLAY"
+    state: "NOT_AUTHORIZED"
+
+authorization:
+  policy: "EXPLICIT_DANIJEL_APPROVAL_REQUIRED"
+  authority: "Danijel Drnic"
+  canonical_change_approved: false
+  approval_record: null
+  approval_date: null
+  approved_commit_sha: null
+
+change_control:
+  requested_change_id: null
+  proposal_branch: null
+  pull_request: null
+  independent_review_record: null
+  outcome: "NO_CHANGE"
+  promotion_to_canon: "BLOCKED_WITHOUT_APPROVAL"
+  audit_trail: []
+
+integrity:
+  manifest_sha256: null
+  hashes_verified: false
+  artifacts_verified: false
+  verified_by: null
+  verified_at: null
+
+# GOVERNANCE RULE
+# EXECUTED != VALIDATED != CANONICAL
+# No experiment can modify the canonical reference
+# without explicit authorization.
+# REF v0.9.7 remains the sole canon.
