@@ -1,19 +1,22 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Omega-Pi REF gate report",
+  "title": "OMEGA-PI REF G0-G7 Strict Criteria E.1",
   "type": "object",
   "required": [
     "schema_version",
-    "report_id",
-    "report_name",
     "revision",
+    "report_id",
     "status",
-    "project",
+    "criteria",
+    "evidence",
     "decision"
   ],
   "properties": {
     "schema_version": {
-      "type": "string"
+      "const": "1.0"
+    },
+    "revision": {
+      "const": "E.1"
     },
     "report_id": {
       "enum": [
@@ -27,12 +30,23 @@
         "G7"
       ]
     },
-    "report_name": {
-      "type": "string"
+    "status": {
+      "$ref": "#/$defs/status"
     },
-    "revision": {
-      "const": "E"
+    "criteria": {
+      "type": "object"
     },
+    "evidence": {
+      "type": "object"
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "verdict"
+      ]
+    }
+  },
+  "$defs": {
     "status": {
       "enum": [
         "PASS",
@@ -42,20 +56,330 @@
         "NOT_EVALUATED"
       ]
     },
-    "project": {
-      "type": "object",
-      "required": [
-        "id",
-        "canonical_version",
-        "target_version"
-      ]
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
     },
-    "decision": {
+    "criteriaG0": {
       "type": "object",
-      "required": [
-        "verdict"
-      ]
+      "minProperties": 8,
+      "maxProperties": 8,
+      "propertyNames": {
+        "enum": [
+          "G0_1_commit_integrity",
+          "G0_2_specification_hashes",
+          "G0_3_file_existence",
+          "G0_4_yaml_syntax",
+          "G0_5_unknown_fields",
+          "G0_6_canon_version",
+          "G0_7_active_holds",
+          "G0_8_unauthorized_promotion"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/status"
+      }
+    },
+    "criteriaG1": {
+      "type": "object",
+      "minProperties": 9,
+      "maxProperties": 9,
+      "propertyNames": {
+        "enum": [
+          "G1_1_complete_inventory",
+          "G1_2_file_hashes",
+          "G1_3_classification",
+          "G1_4_dependencies",
+          "G1_5_experiment_mapping",
+          "G1_6_provenance",
+          "G1_7_duplicates",
+          "G1_8_read_only_inventory",
+          "G1_9_independent_reconstruction"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/status"
+      }
+    },
+    "criteriaG2": {
+      "type": "object",
+      "minProperties": 9,
+      "maxProperties": 9,
+      "propertyNames": {
+        "enum": [
+          "G2_1_formal_specifications",
+          "G2_2_implementations",
+          "G2_3_provenance",
+          "G2_4_domain_consistency",
+          "G2_5_locked_tolerances",
+          "G2_6_controls",
+          "G2_7_identity_separation",
+          "G2_8_deviation_records",
+          "G2_9_independent_audit"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/status"
+      }
+    },
+    "criteriaG3": {
+      "type": "object",
+      "minProperties": 9,
+      "maxProperties": 9,
+      "propertyNames": {
+        "enum": [
+          "G3_1_complete_configs",
+          "G3_2_commit_seed_data",
+          "G3_3_result_provenance",
+          "G3_4_reproduction_interface",
+          "G3_5_locked_tolerances",
+          "G3_6_controls",
+          "G3_7_execution_authorization",
+          "G3_8_leakage_controls",
+          "G3_9_independent_audit"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/status"
+      }
+    },
+    "criteriaG4": {
+      "type": "object",
+      "minProperties": 10,
+      "maxProperties": 10,
+      "propertyNames": {
+        "enum": [
+          "G4_1_locked_scope",
+          "G4_2_minimal_candidate",
+          "G4_3_functional_metrics",
+          "G4_4_full_minimal_comparison",
+          "G4_5_intervention_binding",
+          "G4_6_controls_K0_K3",
+          "G4_7_locked_UKC1",
+          "G4_8_global_equivalence",
+          "G4_9_minimality_scope",
+          "G4_10_claim_discipline"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/status"
+      }
+    },
+    "criteriaG5": {
+      "type": "object",
+      "minProperties": 8,
+      "maxProperties": 8,
+      "propertyNames": {
+        "enum": [
+          "G5_1_identity_definition",
+          "G5_2_state_function_path_identity",
+          "G5_3_transformation_class",
+          "G5_4_continuity_observation",
+          "G5_5_observational_collisions",
+          "G5_6_causal_evidence",
+          "G5_7_unidentified_claims",
+          "G5_8_release_claim_control"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/status"
+      }
+    },
+    "criteriaG6": {
+      "type": "object",
+      "minProperties": 8,
+      "maxProperties": 8,
+      "propertyNames": {
+        "enum": [
+          "G6_1_muse_report",
+          "G6_2_copilot_audit",
+          "G6_3_gemini_audit",
+          "G6_4_shared_evidence",
+          "G6_5_dependency_analysis",
+          "G6_6_traceability",
+          "G6_7_critical_findings",
+          "G6_8_danijel_review"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/status"
+      }
+    },
+    "criteriaG7": {
+      "type": "object",
+      "minProperties": 10,
+      "maxProperties": 10,
+      "propertyNames": {
+        "enum": [
+          "G7_1_required_gates",
+          "G7_2_known_limitations",
+          "G7_3_manifest_consistency",
+          "G7_4_artifact_hashes",
+          "G7_5_changelog",
+          "G7_6_release_notes",
+          "G7_7_critical_findings",
+          "G7_8_explicit_approval",
+          "G7_9_git_tag",
+          "G7_10_release_order"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/status"
+      }
     }
   },
-  "description": "Rev E - Non-canonical acceptance reporting schema, PASS requires evidence"
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "report_id": {
+            "const": "G0"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "$ref": "#/$defs/criteriaG0"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_id": {
+            "const": "G1"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "$ref": "#/$defs/criteriaG1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_id": {
+            "const": "G2"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "$ref": "#/$defs/criteriaG2"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_id": {
+            "const": "G3"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "$ref": "#/$defs/criteriaG3"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_id": {
+            "const": "G4"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "$ref": "#/$defs/criteriaG4"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_id": {
+            "const": "G5"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "$ref": "#/$defs/criteriaG5"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_id": {
+            "const": "G6"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "$ref": "#/$defs/criteriaG6"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_id": {
+            "const": "G7"
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria": {
+            "$ref": "#/$defs/criteriaG7"
+          }
+        }
+      }
+    }
+  ]
 }
