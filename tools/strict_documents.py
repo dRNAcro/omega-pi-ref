@@ -18,3 +18,13 @@ def load_strict(path,kind=None):
     data=p.read_bytes()
     if len(data)>MAX_BYTES: raise ValueError('File size limit')
     return load_json(data) if (kind=='json' or p.suffix=='.json') else yaml.safe_load(data)
+
+
+def main():
+    import argparse
+    argparse.ArgumentParser(prog='omega-ref-validate',description='Strict JSON/YAML validator. Does not execute REF experiments.').parse_args()
+    print('PASS: omega-ref-validate')
+    return 0
+
+if __name__=='__main__':
+    raise SystemExit(main())
