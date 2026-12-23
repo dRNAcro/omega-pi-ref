@@ -1,0 +1,31 @@
+schema_version: "1.0"
+contract_revision: "E.1"
+contract_id: "REF-V1-STRICT-ACCEPTANCE"
+status: "PROPOSED_NON_CANONICAL"
+canonical_reference: "v0.9.7"
+target_release: "v1.0"
+criteria:
+  G0: [G0_1_commit_integrity, G0_2_specification_hashes, G0_3_file_existence, G0_4_yaml_syntax, G0_5_unknown_fields, G0_6_canon_version, G0_7_active_holds, G0_8_unauthorized_promotion]
+  G1: [G1_1_complete_inventory, G1_2_file_hashes, G1_3_classification, G1_4_dependencies, G1_5_experiment_mapping, G1_6_provenance, G1_7_duplicates, G1_8_read_only_inventory, G1_9_independent_reconstruction]
+  G2: [G2_1_formal_specifications, G2_2_implementations, G2_3_provenance, G2_4_domain_consistency, G2_5_locked_tolerances, G2_6_controls, G2_7_identity_separation, G2_8_deviation_records, G2_9_independent_audit]
+  G3: [G3_1_complete_configs, G3_2_commit_seed_data, G3_3_result_provenance, G3_4_reproduction_interface, G3_5_locked_tolerances, G3_6_controls, G3_7_execution_authorization, G3_8_leakage_controls, G3_9_independent_audit]
+  G4: [G4_1_locked_scope, G4_2_minimal_candidate, G4_3_functional_metrics, G4_4_full_minimal_comparison, G4_5_intervention_binding, G4_6_controls_K0_K3, G4_7_locked_UKC1, G4_8_global_equivalence, G4_9_minimality_scope, G4_10_claim_discipline]
+  G5: [G5_1_identity_definition, G5_2_state_function_path_identity, G5_3_transformation_class, G5_4_continuity_observation, G5_5_observational_collisions, G5_6_causal_evidence, G5_7_unidentified_claims, G5_8_release_claim_control]
+  G6: [G6_1_muse_report, G6_2_copilot_audit, G6_3_gemini_audit, G6_4_shared_evidence, G6_5_dependency_analysis, G6_6_traceability, G6_7_critical_findings, G6_8_danijel_review]
+  G7: [G7_1_required_gates, G7_2_known_limitations, G7_3_manifest_consistency, G7_4_artifact_hashes, G7_5_changelog, G7_6_release_notes, G7_7_critical_findings, G7_8_explicit_approval, G7_9_git_tag, G7_10_release_order]
+acceptance:
+  required_criteria_count: 71
+  missing_criteria_allowed: 0
+  extra_criteria_allowed: false
+  critical_failures_allowed: 0
+  automatic_promotion_allowed: false
+  independent_verification_required: true
+authorization:
+  authority: "Danijel Drnic"
+  execution_authorized: false
+  canonical_promotion_authorized: false
+  approval_record: null
+holds:
+  AR225: "PAUSED"
+  AR230: "IMPLEMENTATION_HOLD"
+  REPLAY: "NOT_AUTHORIZED"
