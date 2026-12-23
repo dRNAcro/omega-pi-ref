@@ -9,7 +9,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6.0.2,<7.0","jsonschema>=4.23.0,<5.0","cryptography>=44.0.0,<50.0"]
 [tool.setuptools]
-packages = []
+packages = ["tools"]
 py-modules = []
 [tool.ref-validation]
 revision = "C.2"
@@ -24,3 +24,8 @@ canonical_promotion_authorized = false
 AR225 = "PAUSED"
 AR230 = "IMPLEMENTATION_HOLD"
 REPLAY = "NOT_AUTHORIZED"
+
+[project.scripts]
+omega-ref-validate = "tools.strict_documents:main"
+omega-ref-reports = "tools.validate_release_reports:main"
+omega-ref-semantic = "tools.validate_semantic:main"
