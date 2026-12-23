@@ -1,1 +1,61 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"Omega-Pi REF gate report","type":"object","required":["schema_version","report_id","report_name","revision","status","project","decision"],"properties":{"schema_version":{"type":"string"},"report_id":{"enum":["G0","G1","G2","G3","G4","G5","G6","G7"]},"report_name":{"type":"string"},"revision":{"type":"string"},"status":{"enum":["PASS","FAIL","BLOCKED","INCONCLUSIVE","NOT_EVALUATED"]},"project":{"type":"object","required":["id","canonical_version","target_version"]},"decision":{"type":"object","required":["verdict"]}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Omega-Pi REF gate report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_id",
+    "report_name",
+    "revision",
+    "status",
+    "project",
+    "decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "report_id": {
+      "enum": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ]
+    },
+    "report_name": {
+      "type": "string"
+    },
+    "revision": {
+      "const": "E"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "INCONCLUSIVE",
+        "NOT_EVALUATED"
+      ]
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "canonical_version",
+        "target_version"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "verdict"
+      ]
+    }
+  },
+  "description": "Rev E - Non-canonical acceptance reporting schema, PASS requires evidence"
+}
