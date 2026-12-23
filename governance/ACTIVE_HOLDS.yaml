@@ -1,0 +1,11 @@
+schema_version: "1.0"
+project: "OMEGA-PI-REF"
+canonical_reference: "v0.9.7"
+holds:
+  AR225: "PAUSED"
+  AR230: "IMPLEMENTATION_HOLD"
+  REPLAY: "NOT_AUTHORIZED"
+release:
+  target: "v1.0"
+  authorized: false
+canonical_change: false
