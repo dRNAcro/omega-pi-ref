@@ -1,9 +1,31 @@
 #!/usr/bin/env python3
 """Strict JSON/YAML Validator Rev C.1, NON_CANONICAL, read-only."""
-import json,math
+import hashlib
+import hmac
+import json
+import math
+import re
 from pathlib import Path
 import yaml
 MAX_BYTES=1024*1024
+
+
+def sha256_matches(data, expected):
+    if not isinstance(data, bytes) or not isinstance(expected, str):
+        return False
+    if re.fullmatch(r"[0-9a-f]{64}", expected) is None:
+        return False
+    return hmac.compare_digest(hashlib.sha256(data).hexdigest(), expected)
+
+
+def is_git_commit_id(value):
+    return (
+        isinstance(value, str)
+        and re.fullmatch(r"[0-9a-f]{40}", value) is not None
+        and value != "0" * 40
+    )
+
+
 def load_json(data):
     def unique(pairs):
         r={}
@@ -23,8 +45,8 @@ def load_strict(path,kind=None):
 def main():
     import argparse
     argparse.ArgumentParser(prog='omega-ref-validate',description='Strict JSON/YAML validator. Does not execute REF experiments.').parse_args()
-    print('PASS: omega-ref-validate')
-    return 0
+    print('BLOCKED: no document validation was performed')
+    return 2
 
 if __name__=='__main__':
     raise SystemExit(main())
