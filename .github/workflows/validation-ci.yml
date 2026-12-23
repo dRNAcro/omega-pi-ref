@@ -1,0 +1,254 @@
+# ============================================================
+# OMEGA-PI / REF
+# VALIDATION CI
+#
+# Revision: C.6
+# Status: NON_CANONICAL
+#
+# REF v0.9.7 remains the sole canon.
+#
+# No REF experiments.
+# No canonical promotion.
+# No release authorization.
+# ============================================================
+
+name: Omega-Pi REF Validation CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "experimental/**"
+      - "audit/**"
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+  workflow_dispatch:
+
+# ============================================================
+# SECURITY
+# ============================================================
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validation-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONNOUSERSITE: "1"
+  PYTHONUNBUFFERED: "1"
+
+# ============================================================
+# JOBS
+# ============================================================
+
+jobs:
+
+  validation:
+
+    name: Static and CLI Validation
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+
+      # ------------------------------------------------------
+      # CHECKOUT
+      # ------------------------------------------------------
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # ------------------------------------------------------
+      # PYTHON
+      # ------------------------------------------------------
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # ------------------------------------------------------
+      # DEPENDENCIES
+      # ------------------------------------------------------
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      # ------------------------------------------------------
+      # SOURCE STRUCTURE
+      # ------------------------------------------------------
+
+      - name: Verify required files
+        run: |
+          test -f pyproject.toml
+          test -f requirements.txt
+
+          test -f tools/__init__.py
+          test -f tools/strict_documents.py
+          test -f tools/validate_release_reports.py
+          test -f tools/validate_semantic.py
+          test -f tools/p0_guards.py
+
+          test -f schemas/release-gates-v1.schema.json
+
+          test -f tests/test_cli_help_side_effects.py
+
+      # ------------------------------------------------------
+      # PYTHON SYNTAX
+      # ------------------------------------------------------
+
+      - name: Check Python syntax
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+
+          paths = [
+              Path("tools"),
+              Path("tests")
+          ]
+
+          count = 0
+
+          for directory in paths:
+              for path in sorted(directory.rglob("*.py")):
+                  ast.parse(
+                      path.read_text(encoding="utf-8"),
+                      filename=str(path)
+                  )
+                  count += 1
+
+          print(f"PASS: {count} Python files parsed")
+          PY
+
+      # ------------------------------------------------------
+      # PROJECT CONFIGURATION
+      # ------------------------------------------------------
+
+      - name: Validate pyproject.toml
+        run: |
+          python - <<'PY'
+          import tomllib
+          from pathlib import Path
+
+          data = tomllib.loads(
+              Path("pyproject.toml").read_text(
+                  encoding="utf-8"
+              )
+          )
+
+          scripts = data["project"]["scripts"]
+
+          expected = {
+              "omega-ref-validate",
+              "omega-ref-reports",
+              "omega-ref-semantic"
+          }
+
+          assert expected <= set(scripts)
+
+          print("PASS: CLI entry points declared")
+          PY
+
+      # ------------------------------------------------------
+      # JSON SCHEMA
+      # ------------------------------------------------------
+
+      - name: Validate JSON Schema
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          path = Path(
+              "schemas/release-gates-v1.schema.json"
+          )
+
+          schema = json.loads(
+              path.read_text(encoding="utf-8")
+          )
+
+          Draft202012Validator.check_schema(schema)
+
+          expected_counts = [8, 9, 9, 9, 10, 8, 8, 10]
+          total = 0
+
+          for gate, count in enumerate(expected_counts):
+              definition = schema["$defs"][
+                  f"criteriaG{gate}"
+              ]
+
+              identifiers = definition[
+                  "propertyNames"
+              ]["enum"]
+
+              assert len(identifiers) == count
+              assert len(set(identifiers)) == count
+
+              assert definition["minProperties"] == count
+              assert definition["maxProperties"] == count
+
+              total += count
+
+          assert total == 71
+
+          print("PASS: 71 acceptance identifiers")
+          PY
+
+      # ------------------------------------------------------
+      # CLI HELP
+      # ------------------------------------------------------
+
+      - name: Test CLI help
+        run: |
+          python -B -m unittest discover \
+            -s tests \
+            -p "test_cli_help.py" \
+            -v
+
+      # ------------------------------------------------------
+      # SIDE-EFFECT CONTROL
+      # ------------------------------------------------------
+
+      - name: Test CLI help side effects
+        run: |
+          python -B -m unittest discover \
+            -s tests \
+            -p "test_cli_help_side_effects.py" \
+            -v
+
+      # ------------------------------------------------------
+      # FINAL STATUS
+      # ------------------------------------------------------
+
+      - name: Validation summary
+        if: always()
+        run: |
+          echo "## Omega-Pi REF Validation" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Canonical reference: REF v0.9.7" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Target release: v1.0" >> "$GITHUB_STEP_SUMMARY"
+          echo "- AR225: PAUSED" >> "$GITHUB_STEP_SUMMARY"
+          echo "- AR230: IMPLEMENTATION_HOLD" >> "$GITHUB_STEP_SUMMARY"
+          echo "- REPLAY: NOT_AUTHORIZED" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Canonical promotion: DISABLED" >> "$GITHUB_STEP_SUMMARY"
+          echo "- REF experiments: NOT EXECUTED" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "CI job result: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
