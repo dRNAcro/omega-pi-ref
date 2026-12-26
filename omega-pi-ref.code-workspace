@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../omega-pi-python-lab"
+		},
+		{
+			"path": "../omega-pi-null-pulse"
+		}
+	]
+}
